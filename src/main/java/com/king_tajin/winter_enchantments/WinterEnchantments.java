@@ -51,6 +51,7 @@ public class WinterEnchantments {
         NeoForge.EVENT_BUS.addListener(FreezingRainEnchantmentHandler::onLevelTick);
         NeoForge.EVENT_BUS.addListener(FreezingRainEnchantmentHandler::onEntityRemoved);
         NeoForge.EVENT_BUS.addListener(FreezingRainEnchantmentHandler::onWorldUnload);
+        NeoForge.EVENT_BUS.addListener(IceSlamEnchantmentHandler::onLivingDamage);
         NeoForge.EVENT_BUS.addListener(IcicleShrapnelHandler::onEntityLeave);
     }
 }

@@ -200,6 +200,24 @@
             {
               "function": "minecraft:set_enchantments",
               "enchantments": {
+                "winter_enchantments:ice_slam": {
+                  "type": "minecraft:uniform",
+                  "min": 1,
+                  "max": 2
+                }
+              },
+              "add": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_enchantments",
+              "enchantments": {
                 "winter_enchantments:snow_hop": {
                   "type": "minecraft:uniform",
                   "min": 1,
