@@ -1,6 +1,8 @@
 **WinterJam 2025**  
 This mod was made for the 2025 WinterJam, found [here](https://winterjam.tophatcat.dev/).
 
+(Now ported to 26.4 and updated for 2026 WinterJam)
+
 ---
 
 ## Winter Enchantments

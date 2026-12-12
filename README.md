@@ -8,21 +8,11 @@
 
 ---
 
-**Documentation**
-- [Changelog](CHANGELOG.md)
-- [Mod Description](DESCRIPTION.md)
-
 ---
 
 **WinterJam**
 - Event site: https://winterjam.tophatcat.dev/
 - <time datetime="2026-01-07T00:00:00Z">January 7, 2026 — 00:00 UTC</time> — DEADLINE
-
----
-
-**Plans**
-- Open to suggestions; primary focus will be bug fixes
-- Possible improvements to world generation
 
 ---
 
