@@ -46,5 +46,6 @@ public class WinterEnchantments {
         NeoForge.EVENT_BUS.addListener(FrostedWingsEnchantmentHandler::onEntityRemoved);
         NeoForge.EVENT_BUS.addListener(FrostedWingsEnchantmentHandler::onPlayerLoggedOut);
         NeoForge.EVENT_BUS.addListener(FrostedWingsEnchantmentHandler::onServerTick);
+        NeoForge.EVENT_BUS.addListener(IcicleShrapnelHandler::onEntityLeave);
     }
 }

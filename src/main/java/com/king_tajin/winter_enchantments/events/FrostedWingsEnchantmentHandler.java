@@ -200,6 +200,7 @@ public class FrostedWingsEnchantmentHandler {
                     icicleTip
             );
             fallingTip.setHurtsEntities(0.8f, 50);
+            fallingTip.disableDrop();
             fallingTip.setDeltaMovement(fallingTip.getDeltaMovement().add(offsetX, 0, offsetZ));
 
             FallingBlockEntity fallingBase = FallingBlockEntity.fall(
@@ -208,6 +209,7 @@ public class FrostedWingsEnchantmentHandler {
                     icicleBase
             );
             fallingBase.setHurtsEntities(0.8f, 50);
+            fallingBase.disableDrop();
             fallingBase.setDeltaMovement(fallingBase.getDeltaMovement().add(offsetX, 0, offsetZ));
 
             fallingBase.startRiding(fallingTip);
