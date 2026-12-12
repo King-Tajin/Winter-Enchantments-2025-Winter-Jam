@@ -3,6 +3,7 @@
   "pools": [
     {
       "rolls": {
+        "type": "minecraft:uniform",
         "min": 1,
         "max": 2
       },
@@ -16,6 +17,7 @@
               "function": "minecraft:set_enchantments",
               "enchantments": {
                 "winter_enchantments:frost_resistance": {
+                  "type": "minecraft:uniform",
                   "min": 1,
                   "max": 3
                 }
@@ -47,6 +49,7 @@
               "function": "minecraft:set_enchantments",
               "enchantments": {
                 "winter_enchantments:frostbite": {
+                  "type": "minecraft:uniform",
                   "min": 1,
                   "max": 3
                 }
@@ -106,6 +109,7 @@
               "function": "minecraft:set_enchantments",
               "enchantments": {
                 "winter_enchantments:snow_runner": {
+                  "type": "minecraft:uniform",
                   "min": 1,
                   "max": 3
                 }
@@ -137,6 +141,7 @@
               "function": "minecraft:set_enchantments",
               "enchantments": {
                 "winter_enchantments:snowdrift": {
+                  "type": "minecraft:uniform",
                   "min": 1,
                   "max": 3
                 }
@@ -182,6 +187,7 @@
               "function": "minecraft:set_enchantments",
               "enchantments": {
                 "winter_enchantments:snow_hop": {
+                  "type": "minecraft:uniform",
                   "min": 1,
                   "max": 3
                 }
@@ -194,6 +200,7 @@
     },
     {
       "rolls": {
+        "type": "minecraft:uniform",
         "min": 6,
         "max": 12
       },
@@ -211,6 +218,7 @@
             {
               "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 4,
                 "max": 12
               }
@@ -225,6 +233,7 @@
             {
               "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 2,
                 "max": 6
               }
@@ -239,6 +248,7 @@
             {
               "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 4
               }
@@ -253,6 +263,7 @@
             {
               "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -267,6 +278,7 @@
             {
               "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 3,
                 "max": 8
               }
@@ -286,6 +298,7 @@
             {
               "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -300,6 +313,7 @@
             {
               "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 2,
                 "max": 8
               }
@@ -314,6 +328,7 @@
             {
               "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -330,6 +345,7 @@
         {
           "function": "minecraft:set_count",
           "count": {
+            "type": "minecraft:uniform",
             "min": 1,
             "max": 2
           }
@@ -338,6 +354,7 @@
     },
     {
       "rolls": {
+        "type": "minecraft:uniform",
         "min": 0,
         "max": 1
       },
@@ -350,6 +367,7 @@
             {
               "function": "minecraft:set_damage",
               "damage": {
+                "type": "minecraft:uniform",
                 "min": 0.2,
                 "max": 0.8
               }
@@ -360,6 +378,7 @@
     },
     {
       "rolls": {
+        "type": "minecraft:uniform",
         "min": 0,
         "max": 1
       },
@@ -372,6 +391,7 @@
             {
               "function": "minecraft:set_damage",
               "damage": {
+                "type": "minecraft:uniform",
                 "min": 0.2,
                 "max": 0.8
               }
