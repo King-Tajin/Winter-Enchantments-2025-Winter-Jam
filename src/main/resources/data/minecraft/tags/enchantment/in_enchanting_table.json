@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "winter_enchantments:freezing_rain",
+    "winter_enchantments:frost_resistance",
+    "winter_enchantments:frost_trap",
+    "winter_enchantments:frostbite",
+    "winter_enchantments:frozen_stability",
+    "winter_enchantments:ice_claws",
+    "winter_enchantments:snow_cushion",
+    "winter_enchantments:snow_hop",
+    "winter_enchantments:snow_plow",
+    "winter_enchantments:snow_runner",
+    "winter_enchantments:snow_shoes",
+    "winter_enchantments:snowdrift"
+  ]
+}

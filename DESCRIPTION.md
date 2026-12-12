@@ -26,7 +26,7 @@ Can be obtained through trading, structure loot, and the enchanting table.
   Level 1-3.
 
 - **Frosted Wings** (elytra) – Boosting with fireworks drops icicles that damage any mobs or players below.  
-  Level 1.
+  Level 1 | Not available from the enchanting table.
 
 - **Frozen Stability** (leggings) – Prevents knockback while crouching.  
   Level 1.
