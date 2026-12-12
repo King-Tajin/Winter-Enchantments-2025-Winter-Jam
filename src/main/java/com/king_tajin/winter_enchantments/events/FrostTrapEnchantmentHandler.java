@@ -157,7 +157,7 @@ public class FrostTrapEnchantmentHandler {
         serverLevel.playSound(
                 null,
                 center,
-                SoundEvents.GLASS_BREAK,
+                SoundEvents.GLASS.breakSound().orElseThrow().value(),
                 SoundSource.PLAYERS,
                 2.5f,
                 0.5f
@@ -166,7 +166,7 @@ public class FrostTrapEnchantmentHandler {
         serverLevel.playSound(
                 null,
                 center,
-                SoundEvents.POWDER_SNOW_PLACE,
+                SoundEvents.POWDER_SNOW.placeSound().orElseThrow().value(),
                 SoundSource.PLAYERS,
                 3.0f,
                 0.7f
