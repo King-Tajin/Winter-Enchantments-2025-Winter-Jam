@@ -186,6 +186,20 @@
             {
               "function": "minecraft:set_enchantments",
               "enchantments": {
+                "winter_enchantments:freezing_rain": 1
+              },
+              "add": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_enchantments",
+              "enchantments": {
                 "winter_enchantments:snow_hop": {
                   "type": "minecraft:uniform",
                   "min": 1,

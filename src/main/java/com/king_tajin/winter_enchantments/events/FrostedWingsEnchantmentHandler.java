@@ -1,8 +1,8 @@
 package com.king_tajin.winter_enchantments.events;
 
 import com.king_tajin.winter_enchantments.WinterEnchantments;
+import com.king_tajin.winter_enchantments.util.IcicleSpawner;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -20,10 +20,7 @@ import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SpeleothemBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.SpeleothemThickness;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -183,39 +180,13 @@ public class FrostedWingsEnchantmentHandler {
         for (int i = 0; i < dropCount; i++) {
             BlockPos spawnPos = player.blockPosition().below();
 
-            BlockState icicleTip = Blocks.ICICLE.defaultBlockState()
-                    .setValue(SpeleothemBlock.TIP_DIRECTION, Direction.DOWN)
-                    .setValue(SpeleothemBlock.THICKNESS, SpeleothemThickness.TIP);
-
-            BlockState icicleBase = Blocks.ICICLE.defaultBlockState()
-                    .setValue(SpeleothemBlock.TIP_DIRECTION, Direction.DOWN)
-                    .setValue(SpeleothemBlock.THICKNESS, SpeleothemThickness.FRUSTUM);
-
             double offsetX = (serverLevel.getRandom().nextDouble() - 0.5) * 0.3;
             double offsetZ = (serverLevel.getRandom().nextDouble() - 0.5) * 0.3;
 
-            FallingBlockEntity fallingTip = FallingBlockEntity.fall(
-                    serverLevel,
-                    spawnPos,
-                    icicleTip
-            );
-            fallingTip.setHurtsEntities(0.8f, 50);
-            fallingTip.disableDrop();
-            fallingTip.setDeltaMovement(fallingTip.getDeltaMovement().add(offsetX, 0, offsetZ));
+            IcicleSpawner.Icicle icicle = IcicleSpawner.spawn(serverLevel, spawnPos, offsetX, offsetZ);
 
-            FallingBlockEntity fallingBase = FallingBlockEntity.fall(
-                    serverLevel,
-                    spawnPos,
-                    icicleBase
-            );
-            fallingBase.setHurtsEntities(0.8f, 50);
-            fallingBase.disableDrop();
-            fallingBase.setDeltaMovement(fallingBase.getDeltaMovement().add(offsetX, 0, offsetZ));
-
-            fallingBase.startRiding(fallingTip);
-
-            trackedIcicles.put(fallingBase.getId(), fallingBase.position());
-            trackedIcicles.put(fallingTip.getId(), fallingTip.position());
+            trackedIcicles.put(icicle.base().getId(), icicle.base().position());
+            trackedIcicles.put(icicle.tip().getId(), icicle.tip().position());
 
             serverLevel.playSeededSound(
                     null,
