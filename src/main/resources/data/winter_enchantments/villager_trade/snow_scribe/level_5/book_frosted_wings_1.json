@@ -11,17 +11,17 @@
     "id": "minecraft:enchanted_book",
     "count": 1
   },
-  "given_item_modifiers": [
+  "max_uses": 5,
+  "xp": 30,
+  "reputation_discount": 0.2,
+  "given_item_modifier": [
     {
-      "function": "minecraft:set_components",
+      "type": "minecraft:set_components",
       "components": {
         "minecraft:stored_enchantments": {
           "winter_enchantments:frosted_wings": 1
         }
       }
     }
-  ],
-  "max_uses": 5,
-  "xp": 30,
-  "reputation_discount": 0.2
+  ]
 }

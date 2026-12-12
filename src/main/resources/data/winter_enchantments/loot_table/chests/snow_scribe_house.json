@@ -11,222 +11,327 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
-                "winter_enchantments:frost_resistance": {
-                  "type": "minecraft:uniform",
-                  "min": 1,
-                  "max": 3
-                }
-              },
-              "add": false
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:frost_resistance": 1
+              }
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:frost_resistance": 2
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:frost_resistance": 3
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
                 "winter_enchantments:frost_trap": 1
-              },
-              "add": false
+              }
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
-                "winter_enchantments:frostbite": {
-                  "type": "minecraft:uniform",
-                  "min": 1,
-                  "max": 3
-                }
-              },
-              "add": false
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:frostbite": 1
+              }
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:frostbite": 2
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:frostbite": 3
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
                 "winter_enchantments:frozen_stability": 1
-              },
-              "add": false
+              }
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
                 "winter_enchantments:ice_claws": 1
-              },
-              "add": false
+              }
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
                 "winter_enchantments:snow_cushion": 1
-              },
-              "add": false
+              }
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
-                "winter_enchantments:snow_runner": {
-                  "type": "minecraft:uniform",
-                  "min": 1,
-                  "max": 3
-                }
-              },
-              "add": false
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:snow_runner": 1
+              }
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:snow_runner": 2
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:snow_runner": 3
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
                 "winter_enchantments:snow_shoes": 1
-              },
-              "add": false
+              }
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
-                "winter_enchantments:snowdrift": {
-                  "type": "minecraft:uniform",
-                  "min": 1,
-                  "max": 3
-                }
-              },
-              "add": false
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:snowdrift": 1
+              }
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:snowdrift": 2
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:snowdrift": 3
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
                 "winter_enchantments:snow_plow": 1
-              },
-              "add": false
+              }
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
                 "winter_enchantments:frosted_wings": 1
-              },
-              "add": false
+              }
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
                 "winter_enchantments:freezing_rain": 1
-              },
-              "add": false
+              }
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
-                "winter_enchantments:ice_slam": {
-                  "type": "minecraft:uniform",
-                  "min": 1,
-                  "max": 2
-                }
-              },
-              "add": false
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:ice_slam": 1
+              }
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_enchantments",
-              "enchantments": {
-                "winter_enchantments:snow_hop": {
-                  "type": "minecraft:uniform",
-                  "min": 1,
-                  "max": 3
-                }
-              },
-              "add": false
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:ice_slam": 2
+              }
             }
-          ]
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:snow_hop": 1
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:snow_hop": 2
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_book",
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:stored_enchantments": {
+                "winter_enchantments:snow_hop": 3
+              }
+            }
+          }
         }
       ]
     },
@@ -246,9 +351,9 @@
           "type": "minecraft:item",
           "name": "minecraft:snowball",
           "weight": 20,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 4,
@@ -261,9 +366,9 @@
           "type": "minecraft:item",
           "name": "minecraft:ice",
           "weight": 10,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
@@ -276,9 +381,9 @@
           "type": "minecraft:item",
           "name": "minecraft:packed_ice",
           "weight": 6,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
@@ -291,9 +396,9 @@
           "type": "minecraft:item",
           "name": "minecraft:blue_ice",
           "weight": 5,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
@@ -306,9 +411,9 @@
           "type": "minecraft:item",
           "name": "minecraft:snow_block",
           "weight": 12,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 3,
@@ -326,9 +431,9 @@
           "type": "minecraft:item",
           "name": "minecraft:book",
           "weight": 10,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
@@ -341,9 +446,9 @@
           "type": "minecraft:item",
           "name": "minecraft:paper",
           "weight": 15,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
@@ -356,9 +461,9 @@
           "type": "minecraft:item",
           "name": "minecraft:emerald",
           "weight": 8,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
@@ -373,9 +478,9 @@
           "weight": 4
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
             "type": "minecraft:uniform",
             "min": 1,
@@ -395,9 +500,9 @@
           "type": "minecraft:item",
           "name": "minecraft:leather_boots",
           "weight": 5,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_damage",
+              "type": "minecraft:set_damage",
               "damage": {
                 "type": "minecraft:uniform",
                 "min": 0.2,
@@ -419,9 +524,9 @@
           "type": "minecraft:item",
           "name": "minecraft:copper_sword",
           "weight": 5,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_damage",
+              "type": "minecraft:set_damage",
               "damage": {
                 "type": "minecraft:uniform",
                 "min": 0.2,
