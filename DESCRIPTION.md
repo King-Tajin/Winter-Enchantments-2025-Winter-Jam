@@ -13,6 +13,9 @@ This mod was made for the 2025 WinterJam, found [here](https://winterjam.tophatc
 **Enchantments**  
 Can be obtained through trading, structure loot, and the enchanting table.
 
+- **Freezing Rain** (trident) – A thrown trident that hits a mob or player during rain or a thunderstorm drops an icicle on them from above.  
+  Level 1 | Incompatible with: Channeling and Riptide.
+
 - **Frost Resistance** (chestplate) – Increases resistance to frost.  
   Level 1-3 | Incompatible with: Protection.
 
