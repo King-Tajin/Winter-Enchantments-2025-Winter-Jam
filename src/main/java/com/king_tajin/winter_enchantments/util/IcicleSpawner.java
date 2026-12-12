@@ -9,6 +9,8 @@ import net.minecraft.world.level.block.SpeleothemBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SpeleothemThickness;
 
+import java.util.Optional;
+
 public final class IcicleSpawner {
 
     private static final float FALL_DAMAGE_PER_DISTANCE = 0.8f;
@@ -20,7 +22,11 @@ public final class IcicleSpawner {
     public record Icicle(FallingBlockEntity tip, FallingBlockEntity base) {
     }
 
-    public static Icicle spawn(ServerLevel level, BlockPos pos, double driftX, double driftZ) {
+    public static Optional<Icicle> spawn(ServerLevel level, BlockPos pos, double driftX, double driftZ) {
+        if (level.isOutsideBuildHeight(pos.getY()) || !level.getBlockState(pos).isAir()) {
+            return Optional.empty();
+        }
+
         BlockState icicleTip = Blocks.ICICLE.defaultBlockState()
                 .setValue(SpeleothemBlock.TIP_DIRECTION, Direction.DOWN)
                 .setValue(SpeleothemBlock.THICKNESS, SpeleothemThickness.TIP);
@@ -41,6 +47,6 @@ public final class IcicleSpawner {
 
         fallingBase.startRiding(fallingTip);
 
-        return new Icicle(fallingTip, fallingBase);
+        return Optional.of(new Icicle(fallingTip, fallingBase));
     }
 }

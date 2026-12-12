@@ -29,6 +29,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -234,7 +235,12 @@ public class FreezingRainEnchantmentHandler {
 
         BlockPos spawnPos = targetPos.above(height);
 
-        IcicleSpawner.Icicle icicle = IcicleSpawner.spawn(level, spawnPos, 0, 0);
+        Optional<IcicleSpawner.Icicle> spawned = IcicleSpawner.spawn(level, spawnPos, 0, 0);
+        if (spawned.isEmpty()) {
+            return;
+        }
+
+        IcicleSpawner.Icicle icicle = spawned.get();
         icicle.tip().setPos(target.getX(), icicle.tip().getY(), target.getZ());
         icicle.base().setPos(target.getX(), icicle.base().getY(), target.getZ());
 

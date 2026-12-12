@@ -20,8 +20,8 @@ import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
@@ -42,7 +42,7 @@ public class FrostedWingsEnchantmentHandler {
             Identifier.fromNamespaceAndPath(WinterEnchantments.MODID, "frosted_wings")
     );
 
-    private static final Map<Integer, Vec3> trackedIcicles = new ConcurrentHashMap<>();
+    private static final Map<Integer, ResourceKey<Level>> trackedIcicles = new ConcurrentHashMap<>();
     private static final int DROP_DURATION = 60;
     private static final int CLEANUP_INTERVAL = 100;
     private static int cleanupCounter = 0;
@@ -93,31 +93,22 @@ public class FrostedWingsEnchantmentHandler {
             return;
         }
 
-        try {
-            Holder<Enchantment> holder = player.level().registryAccess()
-                    .lookupOrThrow(Registries.ENCHANTMENT)
-                    .getOrThrow(FROSTED_WINGS);
+        if (getFrostedWingsLevel(player.level(), chestplate) > 0) {
+            player.setData(BOOST_DURATION, DROP_DURATION);
 
-            int level = chestplate.getEnchantmentLevel(holder);
-
-            if (level > 0) {
-                player.setData(BOOST_DURATION, DROP_DURATION);
-
-                if (event.getLevel() instanceof ServerLevel serverLevel) {
-                    serverLevel.sendParticles(
-                            ParticleTypes.CLOUD,
-                            player.getX(),
-                            player.getY() - 1.5,
-                            player.getZ(),
-                            10,
-                            2,
-                            0,
-                            2,
-                            0.02
-                    );
-                }
+            if (event.getLevel() instanceof ServerLevel serverLevel) {
+                serverLevel.sendParticles(
+                        ParticleTypes.CLOUD,
+                        player.getX(),
+                        player.getY() - 1.5,
+                        player.getZ(),
+                        10,
+                        2,
+                        0,
+                        2,
+                        0.02
+                );
             }
-        } catch (Exception ignored) {
         }
     }
 
@@ -132,6 +123,11 @@ public class FrostedWingsEnchantmentHandler {
 
         if (duration > 0) {
             if (duration % 5 == 0) {
+                if (!canDropIcicles(player)) {
+                    player.removeData(BOOST_DURATION);
+                    return;
+                }
+
                 dropIcicle(player);
             }
 
@@ -141,14 +137,23 @@ public class FrostedWingsEnchantmentHandler {
     }
 
     public static void onServerTick(ServerTickEvent.Post event) {
-        MinecraftServer server = event.getServer();
+        if (trackedIcicles.isEmpty()) {
+            cleanupCounter = 0;
+            return;
+        }
 
-        cleanupCounter++;
-        if (cleanupCounter >= CLEANUP_INTERVAL) {
-            for (ServerLevel level : server.getAllLevels()) {
+        MinecraftServer server = event.getServer();
+        boolean cleanup = ++cleanupCounter >= CLEANUP_INTERVAL;
+
+        for (ServerLevel level : server.getAllLevels()) {
+            spawnParticlesForTrackedIcicles(level);
+
+            if (cleanup) {
                 cleanupDeadIcicles(level);
-                spawnParticlesForTrackedIcicles(level);
             }
+        }
+
+        if (cleanup) {
             cleanupCounter = 0;
         }
     }
@@ -170,6 +175,27 @@ public class FrostedWingsEnchantmentHandler {
         }
     }
 
+    private static boolean canDropIcicles(Player player) {
+        if (!player.isFallFlying()) {
+            return false;
+        }
+
+        ItemStack chestplate = player.getItemBySlot(EquipmentSlot.CHEST);
+        return chestplate.is(Items.ELYTRA) && getFrostedWingsLevel(player.level(), chestplate) > 0;
+    }
+
+    private static int getFrostedWingsLevel(Level level, ItemStack stack) {
+        try {
+            Holder<Enchantment> holder = level.registryAccess()
+                    .lookupOrThrow(Registries.ENCHANTMENT)
+                    .getOrThrow(FROSTED_WINGS);
+
+            return stack.getEnchantmentLevel(holder);
+        } catch (Exception ignored) {
+            return 0;
+        }
+    }
+
     private static void dropIcicle(Player player) {
         if (!(player.level() instanceof ServerLevel serverLevel)) {
             return;
@@ -183,10 +209,15 @@ public class FrostedWingsEnchantmentHandler {
             double offsetX = (serverLevel.getRandom().nextDouble() - 0.5) * 0.3;
             double offsetZ = (serverLevel.getRandom().nextDouble() - 0.5) * 0.3;
 
-            IcicleSpawner.Icicle icicle = IcicleSpawner.spawn(serverLevel, spawnPos, offsetX, offsetZ);
+            Optional<IcicleSpawner.Icicle> spawned = IcicleSpawner.spawn(serverLevel, spawnPos, offsetX, offsetZ);
+            if (spawned.isEmpty()) {
+                continue;
+            }
 
-            trackedIcicles.put(icicle.base().getId(), icicle.base().position());
-            trackedIcicles.put(icicle.tip().getId(), icicle.tip().position());
+            IcicleSpawner.Icicle icicle = spawned.get();
+
+            trackedIcicles.put(icicle.base().getId(), serverLevel.dimension());
+            trackedIcicles.put(icicle.tip().getId(), serverLevel.dimension());
 
             serverLevel.playSeededSound(
                     null,
@@ -215,10 +246,15 @@ public class FrostedWingsEnchantmentHandler {
     }
 
     private static void spawnParticlesForTrackedIcicles(ServerLevel level) {
-        Iterator<Map.Entry<Integer, Vec3>> iterator = trackedIcicles.entrySet().iterator();
+        Iterator<Map.Entry<Integer, ResourceKey<Level>>> iterator = trackedIcicles.entrySet().iterator();
 
         while (iterator.hasNext()) {
-            Map.Entry<Integer, Vec3> entry = iterator.next();
+            Map.Entry<Integer, ResourceKey<Level>> entry = iterator.next();
+
+            if (!entry.getValue().equals(level.dimension())) {
+                continue;
+            }
+
             Entity entity = level.getEntity(entry.getKey());
 
             if (entity == null) {
@@ -263,8 +299,12 @@ public class FrostedWingsEnchantmentHandler {
 
     private static void cleanupDeadIcicles(ServerLevel level) {
         trackedIcicles.entrySet().removeIf(entry -> {
+            if (!entry.getValue().equals(level.dimension())) {
+                return false;
+            }
+
             Entity entity = level.getEntity(entry.getKey());
-            return entity == null || entity.isRemoved() || !(entity instanceof FallingBlockEntity);
+            return !(entity instanceof FallingBlockEntity) || entity.isRemoved();
         });
     }
 }
