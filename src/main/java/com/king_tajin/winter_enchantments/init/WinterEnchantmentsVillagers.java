@@ -48,8 +48,8 @@ public class WinterEnchantmentsVillagers {
                 trades.put(5, tradeSet("snow_scribe_level_5"));
                 return new VillagerProfession(
                         Component.translatable("entity.minecraft.villager.snow_scribe"),
-                        holder -> holder.is(SNOW_SCRIBE_POI.getKey()),
-                        holder -> holder.is(SNOW_SCRIBE_POI.getKey()),
+                        holder -> holder.is(SNOW_SCRIBE_POI.key()),
+                        holder -> holder.is(SNOW_SCRIBE_POI.key()),
                         ImmutableSet.of(),
                         ImmutableSet.of(),
                         SoundEvents.VILLAGER_WORK_LIBRARIAN,

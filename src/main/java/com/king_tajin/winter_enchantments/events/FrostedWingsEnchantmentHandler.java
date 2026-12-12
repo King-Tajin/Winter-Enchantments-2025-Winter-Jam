@@ -51,7 +51,7 @@ public class FrostedWingsEnchantmentHandler {
     private static int cleanupCounter = 0;
 
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
-            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, WinterEnchantments.MODID);
+            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, WinterEnchantments.MODID);
 
     public static final Supplier<AttachmentType<Integer>> BOOST_DURATION = ATTACHMENT_TYPES.register(
             "boost_duration",
