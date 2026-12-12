@@ -34,6 +34,9 @@ Can be obtained through trading, structure loot, and the enchanting table.
 - **Ice Claws** (boots) – Prevents slipping on ice.  
   Level 1.
 
+- **Ice Slam** (mace) – Smash attacks freeze and slow everything within 3 blocks of the target and leave a patch of snow layers on the ground.  
+  Level 1-2.
+
 - **Snow Cushion** (boots) – Reduces fall damage on snow.  
   Level 1-3 | Incompatible with: Snowdrift and Feather Falling.
 

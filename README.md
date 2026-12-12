@@ -12,7 +12,7 @@
 
 **WinterJam**
 - Event site: https://winterjam.tophatcat.dev/
-- <time datetime="2026-01-07T00:00:00Z">January 7, 2026 — 00:00 UTC</time> — DEADLINE
+- <time datetime="2027-01-010T00:00:00Z">January 10, 2027 — 00:00 UTC</time> — DEADLINE
 
 ---
 
