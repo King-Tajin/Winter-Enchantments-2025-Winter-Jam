@@ -1,9 +1,8 @@
 package com.king_tajin.winter_enchantments.events;
 
 import com.king_tajin.winter_enchantments.WinterEnchantments;
-import com.king_tajin.winter_enchantments.blocks.IcicleBlock;
-import com.king_tajin.winter_enchantments.init.WinterEnchantmentsBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -21,7 +20,8 @@ import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.level.block.PointedDripstoneBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SpeleothemBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SpeleothemThickness;
 import net.minecraft.world.phys.Vec3;
@@ -183,15 +183,13 @@ public class FrostedWingsEnchantmentHandler {
         for (int i = 0; i < dropCount; i++) {
             BlockPos spawnPos = player.blockPosition().below();
 
-            BlockState icicleTip = WinterEnchantmentsBlocks.ICICLE.get().defaultBlockState()
-                    .setValue(PointedDripstoneBlock.TIP_DIRECTION, net.minecraft.core.Direction.DOWN)
-                    .setValue(PointedDripstoneBlock.THICKNESS, SpeleothemThickness.TIP)
-                    .setValue(IcicleBlock.ICICLE_TYPE, IcicleBlock.IcicleType.TIP);
+            BlockState icicleTip = Blocks.ICICLE.defaultBlockState()
+                    .setValue(SpeleothemBlock.TIP_DIRECTION, Direction.DOWN)
+                    .setValue(SpeleothemBlock.THICKNESS, SpeleothemThickness.TIP);
 
-            BlockState icicleBase = WinterEnchantmentsBlocks.ICICLE.get().defaultBlockState()
-                    .setValue(PointedDripstoneBlock.TIP_DIRECTION, net.minecraft.core.Direction.DOWN)
-                    .setValue(PointedDripstoneBlock.THICKNESS, SpeleothemThickness.FRUSTUM)
-                    .setValue(IcicleBlock.ICICLE_TYPE, IcicleBlock.IcicleType.BASE);
+            BlockState icicleBase = Blocks.ICICLE.defaultBlockState()
+                    .setValue(SpeleothemBlock.TIP_DIRECTION, Direction.DOWN)
+                    .setValue(SpeleothemBlock.THICKNESS, SpeleothemThickness.FRUSTUM);
 
             double offsetX = (serverLevel.getRandom().nextDouble() - 0.5) * 0.3;
             double offsetZ = (serverLevel.getRandom().nextDouble() - 0.5) * 0.3;
