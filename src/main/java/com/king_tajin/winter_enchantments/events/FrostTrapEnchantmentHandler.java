@@ -13,6 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.sounds.SoundEvents;
@@ -26,7 +27,11 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 import java.util.Random;
+import java.util.UUID;
 
 public class FrostTrapEnchantmentHandler {
 
@@ -41,6 +46,9 @@ public class FrostTrapEnchantmentHandler {
     private static final int REMOVAL_TIME_TICKS = 900;
     private static final int REMOVAL_TIME_VARIANCE = 50;
     private static final Random random = new Random();
+    private static final int TRAIL_MAX_TICKS = 12;
+    private static final double TRAIL_MIN_SPEED_SQR = 0.0025;
+    private static final Map<ResourceKey<Level>, Map<UUID, Integer>> trackedArrows = new HashMap<>();
 
     public static void onArrowShoot(EntityJoinLevelEvent event) {
         Entity entity = event.getEntity();
@@ -77,7 +85,6 @@ public class FrostTrapEnchantmentHandler {
             if (level > 0) {
                 ServerLevel serverLevel = (ServerLevel) event.getLevel();
                 Vec3 shooterPos = shooter.position().add(0, shooter.getEyeHeight(), 0);
-                Vec3 direction = projectile.getDeltaMovement().normalize();
 
                 serverLevel.playSound(
                         null,
@@ -97,18 +104,7 @@ public class FrostTrapEnchantmentHandler {
                         1.8f
                 );
 
-                for (int i = 6; i < 20; i++) {
-                    Vec3 particlePos = shooterPos.add(direction.scale(i * 0.5));
-                    serverLevel.sendParticles(
-                            ParticleTypes.SONIC_BOOM,
-                            particlePos.x,
-                            particlePos.y,
-                            particlePos.z,
-                            1,
-                            0, 0, 0,
-                            0
-                    );
-                }
+                trackArrow(serverLevel, projectile.getUUID());
 
                 for (int i = 1; i < 12; i++) {
                     double offsetX = (shooter.getRandom().nextDouble() - 0.5) * 1.5;
@@ -136,6 +132,10 @@ public class FrostTrapEnchantmentHandler {
 
         if (!projectile.entityTags().contains(FROST_TRAP_TAG)) {
             return;
+        }
+
+        if (!projectile.level().isClientSide()) {
+            untrack((ServerLevel) projectile.level(), projectile.getUUID());
         }
 
         if (!(event.getRayTraceResult() instanceof EntityHitResult entityHit)) {
@@ -208,6 +208,53 @@ public class FrostTrapEnchantmentHandler {
     public static void onLevelTick(LevelTickEvent.Post event) {
         if (event.getLevel() instanceof ServerLevel level) {
             trapTracker.tick(level);
+            tickTrails(level);
+        }
+    }
+
+    private static void tickTrails(ServerLevel level) {
+        Map<UUID, Integer> arrows = trackedArrows.get(level.dimension());
+        if (arrows == null || arrows.isEmpty()) {
+            return;
+        }
+
+        Iterator<Map.Entry<UUID, Integer>> iterator = arrows.entrySet().iterator();
+        while (iterator.hasNext()) {
+            Map.Entry<UUID, Integer> entry = iterator.next();
+            Entity entity = level.getEntity(entry.getKey());
+
+            if (entity == null || entity.isRemoved()
+                    || entity.getDeltaMovement().lengthSqr() < TRAIL_MIN_SPEED_SQR
+                    || entry.getValue() >= TRAIL_MAX_TICKS) {
+                iterator.remove();
+                continue;
+            }
+
+            level.sendParticles(
+                    ParticleTypes.SONIC_BOOM,
+                    entity.getX(),
+                    entity.getY(),
+                    entity.getZ(),
+                    1,
+                    0, 0, 0,
+                    0
+            );
+            entry.setValue(entry.getValue() + 1);
+        }
+
+        if (arrows.isEmpty()) {
+            trackedArrows.remove(level.dimension());
+        }
+    }
+
+    private static void trackArrow(ServerLevel level, UUID id) {
+        trackedArrows.computeIfAbsent(level.dimension(), _ -> new HashMap<>()).put(id, 0);
+    }
+
+    private static void untrack(ServerLevel level, UUID id) {
+        Map<UUID, Integer> arrows = trackedArrows.get(level.dimension());
+        if (arrows != null) {
+            arrows.remove(id);
         }
     }
 
@@ -220,6 +267,7 @@ public class FrostTrapEnchantmentHandler {
     public static void onWorldUnload(LevelEvent.Unload event) {
         if (event.getLevel() instanceof ServerLevel level) {
             trapTracker.clear(level);
+            trackedArrows.remove(level.dimension());
         }
     }
 }
