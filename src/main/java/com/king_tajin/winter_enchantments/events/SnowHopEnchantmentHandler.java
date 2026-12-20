@@ -17,10 +17,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
-
 public class SnowHopEnchantmentHandler {
 
     private static final ResourceKey<Enchantment> SNOW_HOP = ResourceKey.create(
@@ -30,7 +26,6 @@ public class SnowHopEnchantmentHandler {
 
     private static final Identifier STEP_HEIGHT_MODIFIER_ID =
             Identifier.fromNamespaceAndPath(WinterEnchantments.MODID, "snow_hop_step_height");
-    private static final Map<UUID, Boolean> playerStepModified = new HashMap<>();
 
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
@@ -47,19 +42,19 @@ public class SnowHopEnchantmentHandler {
         int enchantmentLevel = boots.getEnchantmentLevel(snowHopHolder);
 
         boolean isOnSnow = isStandingOnSnow(player);
-        UUID playerId = player.getUUID();
-        boolean currentlyModified = playerStepModified.getOrDefault(playerId, false);
+        AttributeInstance stepHeight = player.getAttribute(Attributes.STEP_HEIGHT);
+        if (stepHeight == null) {
+            return;
+        }
+
+        boolean currentlyModified = stepHeight.getModifier(STEP_HEIGHT_MODIFIER_ID) != null;
 
         if (enchantmentLevel > 0 && isOnSnow) {
             if (!currentlyModified) {
-                applyStepHeightBoost(player, enchantmentLevel);
-                playerStepModified.put(playerId, true);
+                applyStepHeightBoost(stepHeight, enchantmentLevel);
             }
-        } else {
-            if (currentlyModified) {
-                removeStepHeightBoost(player);
-                playerStepModified.put(playerId, false);
-            }
+        } else if (currentlyModified) {
+            stepHeight.removeModifier(STEP_HEIGHT_MODIFIER_ID);
         }
     }
 
@@ -72,13 +67,7 @@ public class SnowHopEnchantmentHandler {
                 blockAt.is(Blocks.SNOW);
     }
 
-    private static void applyStepHeightBoost(Player player, int level) {
-        AttributeInstance stepHeight = player.getAttribute(Attributes.STEP_HEIGHT);
-        if (stepHeight == null) {
-            return;
-        }
-
-        stepHeight.removeModifier(STEP_HEIGHT_MODIFIER_ID);
+    private static void applyStepHeightBoost(AttributeInstance stepHeight, int level) {
         double boost = (level * 0.5) + 0.5;
 
         AttributeModifier modifier = new AttributeModifier(
@@ -90,16 +79,10 @@ public class SnowHopEnchantmentHandler {
         stepHeight.addTransientModifier(modifier);
     }
 
-    private static void removeStepHeightBoost(Player player) {
-        AttributeInstance stepHeight = player.getAttribute(Attributes.STEP_HEIGHT);
+    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        AttributeInstance stepHeight = event.getEntity().getAttribute(Attributes.STEP_HEIGHT);
         if (stepHeight != null) {
             stepHeight.removeModifier(STEP_HEIGHT_MODIFIER_ID);
         }
-    }
-
-    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        Player player = event.getEntity();
-        removeStepHeightBoost(player);
-        playerStepModified.remove(player.getUUID());
     }
 }
