@@ -1,6 +1,7 @@
 package com.king_tajin.winter_enchantments.events;
 
 import com.king_tajin.winter_enchantments.WinterEnchantments;
+import com.king_tajin.winter_enchantments.util.IcicleSpawner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -24,7 +25,11 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 public class IcicleShrapnelHandler {
 
@@ -45,6 +50,10 @@ public class IcicleShrapnelHandler {
         }
 
         if (!(event.getLevel() instanceof ServerLevel serverLevel)) {
+            return;
+        }
+
+        if (!IcicleSpawner.isSpawnedIcicle(fallingBlock)) {
             return;
         }
 
@@ -69,7 +78,12 @@ public class IcicleShrapnelHandler {
         discardLinkedIcicles(serverLevel, pos, fallingBlock);
         spawnIcyExplosionParticles(serverLevel, pos);
         playExplosionSounds(serverLevel, pos);
-        damageNearbyEntities(serverLevel, pos, fallingBlock);
+        damageNearbyEntities(serverLevel, pos, fallingBlock, findOwner(serverLevel, fallingBlock));
+    }
+
+    private static @Nullable Entity findOwner(ServerLevel level, FallingBlockEntity source) {
+        Optional<UUID> ownerId = IcicleSpawner.getOwnerId(source);
+        return ownerId.map(level::getEntity).orElse(null);
     }
 
     private static void discardLinkedIcicles(ServerLevel level, BlockPos pos, FallingBlockEntity source) {
@@ -96,7 +110,7 @@ public class IcicleShrapnelHandler {
                 SoundEvents.PLAYER_HURT_FREEZE, SoundSource.BLOCKS, 0.8F, 0.8F, level.getRandom().nextLong());
     }
 
-    private static void damageNearbyEntities(ServerLevel level, BlockPos pos, FallingBlockEntity source) {
+    private static void damageNearbyEntities(ServerLevel level, BlockPos pos, FallingBlockEntity source, @Nullable Entity owner) {
         AABB area = new AABB(pos).inflate(RADIUS);
         List<LivingEntity> nearbyEntities = level.getEntitiesOfClass(LivingEntity.class, area);
 
@@ -104,10 +118,15 @@ public class IcicleShrapnelHandler {
                 level.registryAccess()
                         .lookupOrThrow(Registries.DAMAGE_TYPE)
                         .getOrThrow(ICICLE_SHRAPNEL),
-                source
+                source,
+                owner
         );
 
         for (LivingEntity entity : nearbyEntities) {
+            if (entity == owner) {
+                continue;
+            }
+
             double distance = entity.position().distanceTo(Vec3.atCenterOf(pos));
             if (distance > RADIUS) {
                 continue;

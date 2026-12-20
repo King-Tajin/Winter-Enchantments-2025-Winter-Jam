@@ -27,6 +27,8 @@ import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Optional;
@@ -108,7 +110,7 @@ public class FreezingRainEnchantmentHandler {
             return;
         }
 
-        summonIcicle(serverLevel, target);
+        summonIcicle(serverLevel, target, projectile.getOwner());
     }
 
     public static void onLevelTick(LevelTickEvent.Post event) {
@@ -218,7 +220,7 @@ public class FreezingRainEnchantmentHandler {
         }
     }
 
-    private static void summonIcicle(ServerLevel level, LivingEntity target) {
+    private static void summonIcicle(ServerLevel level, LivingEntity target, @Nullable Entity owner) {
         BlockPos targetPos = target.blockPosition();
 
         int height = 0;
@@ -235,7 +237,7 @@ public class FreezingRainEnchantmentHandler {
 
         BlockPos spawnPos = targetPos.above(height);
 
-        Optional<IcicleSpawner.Icicle> spawned = IcicleSpawner.spawn(level, spawnPos, 0, 0);
+        Optional<IcicleSpawner.Icicle> spawned = IcicleSpawner.spawn(level, spawnPos, 0, 0, owner);
         if (spawned.isEmpty()) {
             return;
         }

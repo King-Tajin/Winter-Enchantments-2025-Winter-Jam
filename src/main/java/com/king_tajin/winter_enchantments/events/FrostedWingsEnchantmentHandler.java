@@ -209,7 +209,7 @@ public class FrostedWingsEnchantmentHandler {
             double offsetX = (serverLevel.getRandom().nextDouble() - 0.5) * 0.3;
             double offsetZ = (serverLevel.getRandom().nextDouble() - 0.5) * 0.3;
 
-            Optional<IcicleSpawner.Icicle> spawned = IcicleSpawner.spawn(serverLevel, spawnPos, offsetX, offsetZ);
+            Optional<IcicleSpawner.Icicle> spawned = IcicleSpawner.spawn(serverLevel, spawnPos, offsetX, offsetZ, player);
             if (spawned.isEmpty()) {
                 continue;
             }
