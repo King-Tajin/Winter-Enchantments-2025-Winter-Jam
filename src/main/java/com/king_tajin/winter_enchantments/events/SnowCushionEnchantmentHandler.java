@@ -1,7 +1,6 @@
 package com.king_tajin.winter_enchantments.events;
 
 import com.king_tajin.winter_enchantments.WinterEnchantments;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -40,8 +39,11 @@ public class SnowCushionEnchantmentHandler {
             int level = EnchantmentHelper.getEnchantmentLevel(holder, player);
 
             if (level > 0) {
-                BlockPos pos = player.blockPosition().below();
-                BlockState state = player.level().getBlockState(pos);
+                BlockState state = player.level().getBlockState(player.getOnPos());
+
+                if (!state.is(Blocks.SNOW_BLOCK) && !state.is(Blocks.SNOW)) {
+                    state = player.level().getBlockState(player.blockPosition());
+                }
 
                 if (state.is(Blocks.SNOW_BLOCK)) {
                     event.setDistance(0);
