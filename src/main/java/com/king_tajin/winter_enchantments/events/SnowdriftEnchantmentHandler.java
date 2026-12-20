@@ -1,11 +1,11 @@
 package com.king_tajin.winter_enchantments.events;
 
 import com.king_tajin.winter_enchantments.WinterEnchantments;
+import com.king_tajin.winter_enchantments.util.TimedBlockTracker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -22,9 +22,6 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Iterator;
 import java.util.Random;
 
 public class SnowdriftEnchantmentHandler {
@@ -33,7 +30,7 @@ public class SnowdriftEnchantmentHandler {
             Identifier.fromNamespaceAndPath(WinterEnchantments.MODID, "snowdrift")
     );
 
-    private static final Map<BlockPos, Long> snowMeltTimes = new HashMap<>();
+    private static final TimedBlockTracker meltTracker = new TimedBlockTracker(state -> state.is(Blocks.SNOW));
     private static final int MELT_TIME_TICKS = 350;
     private static final int MELT_TIME_VARIANCE = 50;
     private static final Random random = new Random();
@@ -99,9 +96,8 @@ public class SnowdriftEnchantmentHandler {
                             level.setBlock(pos, Blocks.SNOW.defaultBlockState(), 3);
                             boolean isColdBiome = level.getBiome(pos).value().coldEnoughToSnow(pos, level.getSeaLevel());
                             if (!isColdBiome) {
-                                BlockPos immutablePos = pos.immutable();
                                 int meltDelay = MELT_TIME_TICKS + random.nextInt(MELT_TIME_VARIANCE * 2 + 1) - MELT_TIME_VARIANCE;
-                                snowMeltTimes.put(immutablePos, currentTime + meltDelay);
+                                meltTracker.track(level, pos, currentTime + meltDelay);
                             }
                         }
                     }
@@ -111,53 +107,20 @@ public class SnowdriftEnchantmentHandler {
     }
 
     public static void onLevelTick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level)) {
-            return;
-        }
-
-        long currentTime = level.getGameTime();
-        Iterator<Map.Entry<BlockPos, Long>> iterator = snowMeltTimes.entrySet().iterator();
-
-        while (iterator.hasNext()) {
-            Map.Entry<BlockPos, Long> entry = iterator.next();
-            BlockPos pos = entry.getKey();
-            long meltTime = entry.getValue();
-
-            if (currentTime >= meltTime) {
-                BlockState state = level.getBlockState(pos);
-                if (state.is(Blocks.SNOW)) {
-                    level.removeBlock(pos, false);
-                }
-                iterator.remove();
-            }
+        if (event.getLevel() instanceof ServerLevel level) {
+            meltTracker.tick(level);
         }
     }
 
     public static void onChunkUnload(ChunkEvent.Unload event) {
-        if (!(event.getLevel() instanceof ServerLevel level)) {
-            return;
-        }
-
-        ChunkPos chunkPos = event.getChunk().getPos();
-        Iterator<Map.Entry<BlockPos, Long>> iterator = snowMeltTimes.entrySet().iterator();
-
-        while (iterator.hasNext()) {
-            Map.Entry<BlockPos, Long> entry = iterator.next();
-            BlockPos pos = entry.getKey();
-
-            if (ChunkPos.containing(pos).equals(chunkPos)) {
-                BlockState state = level.getBlockState(pos);
-                if (state.is(Blocks.SNOW)) {
-                    level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
-                }
-                iterator.remove();
-            }
+        if (event.getLevel() instanceof ServerLevel level) {
+            meltTracker.unloadChunk(level, event.getChunk().getPos());
         }
     }
 
     public static void onWorldUnload(LevelEvent.Unload event) {
-        if (event.getLevel() instanceof ServerLevel) {
-            snowMeltTimes.clear();
+        if (event.getLevel() instanceof ServerLevel level) {
+            meltTracker.clear(level);
         }
     }
 

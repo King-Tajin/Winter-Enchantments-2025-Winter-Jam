@@ -1,8 +1,8 @@
 package com.king_tajin.winter_enchantments.events;
 
 import com.king_tajin.winter_enchantments.WinterEnchantments;
+import com.king_tajin.winter_enchantments.util.TimedBlockTracker;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -28,7 +28,6 @@ import net.neoforged.neoforge.event.level.ChunkEvent;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import java.util.Iterator;
 import java.util.Random;
 
 public class FrostTrapEnchantmentHandler {
@@ -38,7 +37,9 @@ public class FrostTrapEnchantmentHandler {
                     Identifier.fromNamespaceAndPath(WinterEnchantments.MODID, "frost_trap"));
 
     private static final Map<UUID, Boolean> frostTrapArrows = new HashMap<>();
-    private static final Map<BlockPos, Long> frostTrapBlocks = new HashMap<>();
+    private static final TimedBlockTracker trapTracker = new TimedBlockTracker(
+            state -> state.is(Blocks.PACKED_ICE) || state.is(Blocks.POWDER_SNOW)
+    );
     private static final int REMOVAL_TIME_TICKS = 900;
     private static final int REMOVAL_TIME_VARIANCE = 50;
     private static final Random random = new Random();
@@ -190,7 +191,6 @@ public class FrostTrapEnchantmentHandler {
                         BlockState currentState = level.getBlockState(pos);
 
                         if (currentState.isAir() || currentState.canBeReplaced()) {
-                            BlockPos immutablePos = pos.immutable();
                             int removalDelay = REMOVAL_TIME_TICKS + random.nextInt(REMOVAL_TIME_VARIANCE * 2 + 1) - REMOVAL_TIME_VARIANCE;
 
                             if (distance >= 5 - 2) {
@@ -199,7 +199,7 @@ public class FrostTrapEnchantmentHandler {
                                 level.setBlock(pos, Blocks.POWDER_SNOW.defaultBlockState(), 3);
                             }
 
-                            frostTrapBlocks.put(immutablePos, currentTime + removalDelay);
+                            trapTracker.track(level, pos, currentTime + removalDelay);
                         }
                     }
                 }
@@ -208,53 +208,20 @@ public class FrostTrapEnchantmentHandler {
     }
 
     public static void onLevelTick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level)) {
-            return;
-        }
-
-        long currentTime = level.getGameTime();
-        Iterator<Map.Entry<BlockPos, Long>> iterator = frostTrapBlocks.entrySet().iterator();
-
-        while (iterator.hasNext()) {
-            Map.Entry<BlockPos, Long> entry = iterator.next();
-            BlockPos pos = entry.getKey();
-            long removalTime = entry.getValue();
-
-            if (currentTime >= removalTime) {
-                BlockState state = level.getBlockState(pos);
-                if (state.is(Blocks.PACKED_ICE) || state.is(Blocks.POWDER_SNOW)) {
-                    level.removeBlock(pos, false);
-                }
-                iterator.remove();
-            }
+        if (event.getLevel() instanceof ServerLevel level) {
+            trapTracker.tick(level);
         }
     }
 
     public static void onChunkUnload(ChunkEvent.Unload event) {
-        if (!(event.getLevel() instanceof ServerLevel level)) {
-            return;
-        }
-
-        ChunkPos chunkPos = event.getChunk().getPos();
-        Iterator<Map.Entry<BlockPos, Long>> iterator = frostTrapBlocks.entrySet().iterator();
-
-        while (iterator.hasNext()) {
-            Map.Entry<BlockPos, Long> entry = iterator.next();
-            BlockPos pos = entry.getKey();
-
-            if (ChunkPos.containing(pos).equals(chunkPos)) {
-                BlockState state = level.getBlockState(pos);
-                if (state.is(Blocks.PACKED_ICE) || state.is(Blocks.POWDER_SNOW)) {
-                    level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
-                }
-                iterator.remove();
-            }
+        if (event.getLevel() instanceof ServerLevel level) {
+            trapTracker.unloadChunk(level, event.getChunk().getPos());
         }
     }
 
     public static void onWorldUnload(LevelEvent.Unload event) {
-        if (event.getLevel() instanceof ServerLevel) {
-            frostTrapBlocks.clear();
+        if (event.getLevel() instanceof ServerLevel level) {
+            trapTracker.clear(level);
             frostTrapArrows.clear();
         }
     }
