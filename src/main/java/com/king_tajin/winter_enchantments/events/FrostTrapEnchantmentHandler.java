@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -25,9 +26,6 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 import java.util.Random;
 
 public class FrostTrapEnchantmentHandler {
@@ -36,7 +34,7 @@ public class FrostTrapEnchantmentHandler {
             ResourceKey.create(Registries.ENCHANTMENT,
                     Identifier.fromNamespaceAndPath(WinterEnchantments.MODID, "frost_trap"));
 
-    private static final Map<UUID, Boolean> frostTrapArrows = new HashMap<>();
+    private static final String FROST_TRAP_TAG = "winter_enchantments_frost_trap";
     private static final TimedBlockTracker trapTracker = new TimedBlockTracker(
             state -> state.is(Blocks.PACKED_ICE) || state.is(Blocks.POWDER_SNOW)
     );
@@ -55,17 +53,17 @@ public class FrostTrapEnchantmentHandler {
             return;
         }
 
+        if (projectile.entityTags().contains(FROST_TRAP_TAG)) {
+            return;
+        }
+
         Entity owner = projectile.getOwner();
         if (!(owner instanceof Player shooter)) {
             return;
         }
 
-        ItemStack bow = shooter.getMainHandItem();
-        if (bow.isEmpty()) {
-            bow = shooter.getOffhandItem();
-        }
-
-        if (bow.isEmpty()) {
+        ItemStack bow = projectile.getWeaponItem();
+        if (bow == null || bow.isEmpty()) {
             return;
         }
 
@@ -128,7 +126,7 @@ public class FrostTrapEnchantmentHandler {
                     );
                 }
 
-                frostTrapArrows.put(projectile.getUUID(), true);
+                projectile.addTag(FROST_TRAP_TAG);
             }
         } catch (Exception ignored) {}
     }
@@ -136,11 +134,11 @@ public class FrostTrapEnchantmentHandler {
     public static void onProjectileHit(ProjectileImpactEvent event) {
         Projectile projectile = event.getProjectile();
 
-        if (!frostTrapArrows.containsKey(projectile.getUUID())) {
+        if (!projectile.entityTags().contains(FROST_TRAP_TAG)) {
             return;
         }
 
-        if (!(event.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult entityHit)) {
+        if (!(event.getRayTraceResult() instanceof EntityHitResult entityHit)) {
             return;
         }
 
@@ -175,7 +173,7 @@ public class FrostTrapEnchantmentHandler {
 
         createFrostTrap(serverLevel, center);
 
-        frostTrapArrows.remove(projectile.getUUID());
+        projectile.removeTag(FROST_TRAP_TAG);
     }
 
     private static void createFrostTrap(ServerLevel level, BlockPos center) {
@@ -222,7 +220,6 @@ public class FrostTrapEnchantmentHandler {
     public static void onWorldUnload(LevelEvent.Unload event) {
         if (event.getLevel() instanceof ServerLevel level) {
             trapTracker.clear(level);
-            frostTrapArrows.clear();
         }
     }
 }
